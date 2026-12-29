@@ -163,7 +163,7 @@ Bridge withings:account:home "Withings Account" [
     redirectUri="https://your-openhab.example.com/callback"
 ] {
     Bridge person nanna "Nanna" [
-        userId=17873009,
+        userId=12345678,
         pollingIntervalBody=15,
         pollingIntervalActivity=30,
         pollingIntervalSleep=60
