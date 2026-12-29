@@ -1,42 +1,49 @@
+![Withings|359x140](upload://mqOCTWujgh6DX6MadVH8Hj8vUqB.png)
+
+|  |
+|----|
+|  |
+
+
 | Key | Value |
 |----|----|
 | uid | withings |
 | type | binding |
 | author | Nanna Agesen |
-| version range | \[5.0.0;6.0.0) |
+| version range | \[5.0.0;5.3.0) |
 | download | [org.openhab.binding.withings-5.2.0-SNAPSHOT.jar](https://github.com/Prinsessen/openhab-withings-binding/releases/download/v3.0.1/org.openhab.binding.withings-5.2.0-SNAPSHOT.jar) |
 
 # Withings Health Binding
 
-A comprehensive openHAB binding for **Withings** health devices — smart scales, blood pressure monitors, activity trackers, sleep monitors, and thermometers. Retrieves body measurements, cardiovascular data, activity metrics, and sleep analysis via the Withings Cloud API v2 with full OAuth2 authorization.
+A comprehensive openHAB binding for **Withings** health devices --- smart scales, blood pressure monitors, activity trackers, sleep monitors, and thermometers. Retrieves body measurements, cardiovascular data, activity metrics, and sleep analysis via the Withings Cloud API v2 with full OAuth2 authorization.
 
 ## Features
 
-* **Body Composition** — Weight, fat ratio, fat mass, fat-free mass, muscle mass, bone mass, hydration, wrist skin temperature (ScanWatch 2)
-* **Cardiovascular Monitoring** — Heart rate, systolic/diastolic blood pressure, SpO2, pulse wave velocity, VO2 max, vascular age, body temperature, **ECG Afib classification** (ScanWatch 2)
-* **Activity Tracking** — Steps, distance, calories, elevation, light/moderate/intense activity durations, active duration, heart rate zones (0–3)
-* **Sleep Analysis** — Total sleep, deep/light/REM duration, wakeup count, sleep score, snoring episodes, breathing disturbances, heart rate and respiration during sleep, **HRV (RMSSD, SDNN, quality)** and **skin temperature** from sleep summary (ScanWatch 2)
-* **Device Status** — Battery level, model name, last session timestamp — per individual physical device
-* **Device Auto-Discovery** — Physical devices appear in the openHAB Inbox under the person bridge
-* **OAuth2 Web Authorization** — Built-in servlet at `/withings` for browser-based authorization (modeled after HomeConnect binding)
-* **Automatic Token Refresh** — Tokens refreshed transparently before expiry, persisted via StorageService (survives reboots — even with `.things` file configuration)
-* **Multi-Person Support** — Multiple person bridges per account, filtered by Withings user ID
-* **Configurable Polling** — Separate intervals for body (15 min), activity (30 min), sleep (60 min), and device info (60 min)
+* **Body Composition** --- Weight, fat ratio, fat mass, fat-free mass, muscle mass, bone mass, hydration, wrist skin temperature (ScanWatch 2)
+* **Cardiovascular Monitoring** --- Heart rate, systolic/diastolic blood pressure, SpO2, pulse wave velocity, VO2 max, vascular age, body temperature, **ECG Afib classification** (ScanWatch 2)
+* **Activity Tracking** --- Steps, distance, calories, elevation, light/moderate/intense activity durations, active duration, heart rate zones (0--3)
+* **Sleep Analysis** --- Total sleep, deep/light/REM duration, wakeup count, sleep score, snoring episodes, breathing disturbances, heart rate and respiration during sleep, **HRV (RMSSD, SDNN, quality)** and **skin temperature** from sleep summary (ScanWatch 2)
+* **Device Status** --- Battery level, model name, last session timestamp --- per individual physical device
+* **Device Auto-Discovery** --- Physical devices appear in the openHAB Inbox under the person bridge
+* **OAuth2 Web Authorization** --- Built-in servlet at `/withings` for browser-based authorization (modeled after HomeConnect binding)
+* **Automatic Token Refresh** --- Tokens refreshed transparently before expiry, persisted via StorageService (survives reboots --- even with `.things` file configuration)
+* **Multi-Person Support** --- Multiple person bridges per account, filtered by Withings user ID
+* **Configurable Polling** --- Separate intervals for body (15 min), activity (30 min), sleep (60 min), and device info (60 min)
 
-## ⚠️ Upgrading from v1.x — Breaking Changes
+## ⚠️ Upgrading from v1.x --- Breaking Changes
 
 **`withings:person` is now a Bridge (was a Thing).** The device status channels have moved to a dedicated `withings:device` thing.
 
 Required changes to your configuration:
 
-1. Change `Thing person` → `Bridge person` in your `.things` file
-2. Add a nested `Thing device` for each physical device (or discover via Inbox — see Quick Start)
+1. Change `Thing person` -> `Bridge person` in your `.things` file
+2. Add a nested `Thing device` for each physical device (or discover via Inbox --- see Quick Start)
 3. Update items linking device channels:
    * Old: `withings:person:home:john:device#battery`
    * New: `withings:device:home:john:body_plus:device#battery`
-4. **No re-authorization needed** — existing OAuth2 tokens remain valid
+4. **No re-authorization needed** --- existing OAuth2 tokens remain valid
 
-Full step-by-step migration guide: [README — Upgrading from v1.x](https://github.com/Prinsessen/openhab-withings-binding/blob/main/README.md#upgrading-from-v1x)
+Full step-by-step migration guide: [README --- Upgrading from v1.x](https://github.com/Prinsessen/openhab-withings-binding/blob/main/README.md#upgrading-from-v1x)
 
 ---
 
@@ -44,9 +51,9 @@ Full step-by-step migration guide: [README — Upgrading from v1.x](https://gith
 
 | Thing Type | Description |
 |----|----|
-| `account` (Bridge) | Withings API account — manages OAuth2 tokens |
-| `person` (Bridge) | Individual user — polls measurements by user ID, parent of physical devices |
-| `device` | A physical Withings device — battery, model, last sync *(new in v2.0.0)* |
+| `account` (Bridge) | Withings API account --- manages OAuth2 tokens |
+| `person` (Bridge) | Individual user --- polls measurements by user ID, parent of physical devices |
+| `device` | A physical Withings device --- battery, model, last sync *(new in v2.0.0)* |
 
 ## Channels
 
@@ -89,7 +96,7 @@ Full step-by-step migration guide: [README — Upgrading from v1.x](https://gith
 | `activity#steps` | Number | Steps taken today |
 | `activity#distance` | Number:Length | Distance travelled (m) |
 | `activity#calories` | Number:Energy | Active calories burned (kcal) |
-| `activity#totalCalories` | Number:Energy | Total calories — active + passive (kcal) |
+| `activity#totalCalories` | Number:Energy | Total calories --- active + passive (kcal) |
 | `activity#elevation` | Number | Floors climbed |
 | `activity#softActivity` | Number:Time | Light activity duration (min) |
 | `activity#moderateActivity` | Number:Time | Moderate activity duration (min) |
@@ -98,10 +105,10 @@ Full step-by-step migration guide: [README — Upgrading from v1.x](https://gith
 | `activity#hrAverage` | Number | Average heart rate (bpm) |
 | `activity#hrMin` | Number | Minimum heart rate (bpm) |
 | `activity#hrMax` | Number | Maximum heart rate (bpm) |
-| `activity#hrZone0` | Number:Time | Time in HR zone 0 — rest (min) |
-| `activity#hrZone1` | Number:Time | Time in HR zone 1 — light (min) |
-| `activity#hrZone2` | Number:Time | Time in HR zone 2 — moderate (min) |
-| `activity#hrZone3` | Number:Time | Time in HR zone 3 — intense (min) |
+| `activity#hrZone0` | Number:Time | Time in HR zone 0 --- rest (min) |
+| `activity#hrZone1` | Number:Time | Time in HR zone 1 --- light (min) |
+| `activity#hrZone2` | Number:Time | Time in HR zone 2 --- moderate (min) |
+| `activity#hrZone3` | Number:Time | Time in HR zone 3 --- intense (min) |
 
 **Devices:** ScanWatch, Steel HR, Move, Go
 
@@ -121,7 +128,7 @@ Full step-by-step migration guide: [README — Upgrading from v1.x](https://gith
 | `sleep#timeToSleep` | Number:Time | Time to fall asleep (min) |
 | `sleep#sleepLatency` | Number:Time | Sleep latency (min) |
 | `sleep#wakeupLatency` | Number:Time | Time in bed after waking (min) |
-| `sleep#sleepScore` | Number | Sleep quality score (0–100) |
+| `sleep#sleepScore` | Number | Sleep quality score (0--100) |
 | `sleep#sleepEfficiency` | Number | Sleep efficiency (%) |
 | `sleep#snoring` | Number:Time | Snoring duration (min) |
 | `sleep#snoringEpisodes` | Number | Number of snoring episodes |
@@ -148,7 +155,7 @@ Full step-by-step migration guide: [README — Upgrading from v1.x](https://gith
 | `device#model` | String | Device model name (e.g. *Body+*, *ScanWatch*) |
 | `device#lastSession` | DateTime | Timestamp of last recorded session |
 
-> **Multiple devices?** Each physical device gets its own `withings:device` thing under the person bridge. Devices are auto-discovered via the openHAB Inbox — just scan from the person bridge. *(new in v2.0.0)*
+> **Multiple devices?** Each physical device gets its own `withings:device` thing under the person bridge. Devices are auto-discovered via the openHAB Inbox --- just scan from the person bridge. *(new in v2.0.0)*
 
 **Devices:** All Withings devices
 
@@ -163,7 +170,7 @@ Bridge withings:account:home "Withings Account" [
     redirectUri="https://your-openhab.example.com/callback"
 ] {
     Bridge person nanna "Nanna" [
-        userId=17873009,
+        userId=12345678,
         pollingIntervalBody=15,
         pollingIntervalActivity=30,
         pollingIntervalSleep=60
@@ -175,7 +182,7 @@ Bridge withings:account:home "Withings Account" [
 }
 ```
 
-> **Tip:** Leave the `device` thing out initially. Authorize first, then go to **Settings → Things → (person bridge) → Scan** to discover devices automatically. Copy the `deviceId` from the Inbox entry.
+> **Tip:** Leave the `device` thing out initially. Authorize first, then go to **Settings -> Things -> (person bridge) -> Scan** to discover devices automatically. Copy the `deviceId` from the Inbox entry.
 
 ### withings.items
 
@@ -198,26 +205,26 @@ DateTime      Withings_Last_Sync      "Last Sync [%1$td-%1$tm-%1$tY]"           
 
 1. Configure bridge with `clientId`, `clientSecret`, and `redirectUri`
 2. Open `http://your-openhab:8080/withings` in a browser
-3. Click **"Authorize with Withings"** → log in → grant all permissions
-4. Note the **User ID** shown on success page → use for person bridge `userId`
+3. Click **"Authorize with Withings"** -> log in -> grant all permissions
+4. Note the **User ID** shown on success page -> use for person bridge `userId`
 
-> **Upgrading from v1.x?** See the [migration guide](https://github.com/Prinsessen/openhab-withings-binding/blob/main/README.md#upgrading-from-v1x) in the README. **No re-authorization needed** — existing tokens remain valid. Change `Thing person` → `Bridge person` in your `.things` file and update device channel items to the new `withings:device` UIDs.
+> **Upgrading from v1.x?** See the [migration guide](https://github.com/Prinsessen/openhab-withings-binding/blob/main/README.md#upgrading-from-v1x) in the README. **No re-authorization needed** --- existing tokens remain valid. Change `Thing person` -> `Bridge person` in your `.things` file and update device channel items to the new `withings:device` UIDs.
 
 ## What's New in v3.0.1
 
-* **Fix:** `sleep#sleepEfficiency` now correctly reports percentage (0–100) — previously the raw API ratio (0.0–1.0) was returned without conversion
+* **Fix:** `sleep#sleepEfficiency` now correctly reports percentage (0--100) --- previously the raw API ratio (0.0--1.0) was returned without conversion
 
 ## What's New in v3.0.0
 
 | New Channel | Type | Device |
 |----|----|----|
-| `cardiovascular#afib` | Number | ECG Afib classification (0/1/2) — ScanWatch 2 |
-| `sleep#sleepHrvRmssd` | Number | HRV RMSSD during sleep (ms) — ScanWatch 2 |
-| `sleep#sleepHrvSdnn` | Number | HRV SDNN during sleep (ms) — ScanWatch 2 |
-| `sleep#sleepHrvQuality` | Number | HRV quality score — ScanWatch 2 |
-| `body#skinTemperature` | Number:Temperature | Wrist skin temperature from sleep summary (°C) — ScanWatch 2 |
+| `cardiovascular#afib` | Number | ECG Afib classification (0/1/2) --- ScanWatch 2 |
+| `sleep#sleepHrvRmssd` | Number | HRV RMSSD during sleep (ms) --- ScanWatch 2 |
+| `sleep#sleepHrvSdnn` | Number | HRV SDNN during sleep (ms) --- ScanWatch 2 |
+| `sleep#sleepHrvQuality` | Number | HRV quality score --- ScanWatch 2 |
+| `body#skinTemperature` | Number:Temperature | Wrist skin temperature from sleep summary (°C) --- ScanWatch 2 |
 
-See the [full changelog](https://github.com/Prinsessen/openhab-withings-binding/blob/feature/v3-extended-health-data/README.md#changelog) on GitHub.
+See the [full changelog](https://github.com/Prinsessen/openhab-withings-binding/blob/main/README.md#changelog) on GitHub.
 
 ---
 
@@ -231,7 +238,8 @@ See the [full changelog](https://github.com/Prinsessen/openhab-withings-binding/
 ## Resources
 
 * **Download JAR:** [org.openhab.binding.withings-5.2.0-SNAPSHOT.jar](https://github.com/Prinsessen/openhab-withings-binding/releases/download/v3.0.1/org.openhab.binding.withings-5.2.0-SNAPSHOT.jar)
+* **For openHAB 5.3 (beta):** [4.0.0-beta.1](https://github.com/Prinsessen/openhab-withings-binding/releases/tag/v4.0.0-beta.1) - 3.0.1 does not start on 5.3 (Jetty 12 / Jakarta EE 10)
 * **Source Code:** [github.com/Prinsessen/openhab-withings-binding](https://github.com/Prinsessen/openhab-withings-binding)
 * **Full Documentation:** [README.md](https://github.com/Prinsessen/openhab-withings-binding/blob/main/README.md)
-* **Changelog:** [v3.0.1 — Sleep Efficiency Fix](https://github.com/Prinsessen/openhab-withings-binding/releases/tag/v3.0.1)
+* **Changelog:** [v3.0.1 --- Sleep Efficiency Fix](https://github.com/Prinsessen/openhab-withings-binding/releases/tag/v3.0.1)
 * **License:** EPL-2.0
