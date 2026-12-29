@@ -185,7 +185,7 @@ Bridge withings:account:home "Withings Account" [
     redirectUri="https://your-openhab.example.com/callback"
 ] {
     Bridge person nanna "Nanna" [
-        userId=17873009,
+        userId=12345678,
         pollingIntervalBody=15,
         pollingIntervalActivity=30,
         pollingIntervalSleep=60
@@ -427,12 +427,12 @@ In v2.0, `withings:person` is changed from a **Thing** to a **Bridge** (so physi
 ```java
 // BEFORE (v1.x)
 Bridge withings:account:home [...] {
-    Thing person nanna "Nanna" [userId=17873009, ...]
+    Thing person nanna "Nanna" [userId=12345678, ...]
 }
 
 // AFTER (v2.0)
 Bridge withings:account:home [...] {
-    Bridge person nanna "Nanna" [userId=17873009, ...] {
+    Bridge person nanna "Nanna" [userId=12345678, ...] {
         Thing device body_plus "Withings Body+" [deviceId="YOUR_DEVICE_ID"]
     }
 }
